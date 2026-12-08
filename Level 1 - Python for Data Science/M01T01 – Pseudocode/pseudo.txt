@@ -1,0 +1,139 @@
+# 1. Ask for numbers until the user types 0, then show the biggest number.
+
+START
+    # start with 0 as the biggest number
+    biggest = 0
+
+    OUTPUT "Enter a positive number (type 0 to stop):"
+    INPUT num
+
+    # keep looping until the user types 0
+    WHILE num != 0
+        # if this number is bigger, save it
+        IF num > biggest THEN
+            biggest = num
+        ENDIF
+
+        OUTPUT "Enter another number (type 0 to stop):"
+        INPUT num
+    ENDWHILE
+
+    # show the biggest number found
+    IF biggest == 0 THEN
+        OUTPUT "You did not enter any positive numbers."
+    ELSE
+        OUTPUT "The biggest number is ", biggest
+    ENDIF
+END
+
+
+# 2. Ask for the user's name and print it with "Hello World".
+
+START
+    # ask for the user's name
+    OUTPUT "What is your name?"
+    INPUT firstName
+
+    # print the name with Hello World
+    OUTPUT firstName, " Hello World"
+END
+
+
+# 3. Ask for the user's name and print it with "Hello World" (repeated task).
+
+START
+    # ask for the user's name
+    OUTPUT "What is your name?"
+    INPUT firstName
+
+    # print the name with Hello World
+    OUTPUT firstName, " Hello World"
+END
+
+
+# 4. Ask how many whole numbers to enter, read them, and show the average.
+
+START
+    # ask how many numbers the user wants to type
+    OUTPUT "How many numbers do you want to enter?"
+    INPUT count
+
+    # make sure count is more than 0
+    WHILE count <= 0
+        OUTPUT "Please enter a number bigger than 0:"
+        INPUT count
+    ENDWHILE
+
+    # start the total and counter
+    total = 0
+    counter = 1
+
+    # get each number and add it to the total
+    WHILE counter <= count
+        OUTPUT "Enter a number:"
+        INPUT num
+        total = total + num
+        counter = counter + 1
+    ENDWHILE
+
+    # find the average and show it
+    average = total / count
+    OUTPUT "The average is ", average
+END
+
+
+# 5. Make a grocery list and show the items still left to buy in A-Z order.
+
+START
+    # ask how many items are on the list
+    OUTPUT "How many items are on your grocery list?"
+    INPUT count
+
+    # make an empty list for items not bought yet
+    toBuy = empty list
+    counter = 1
+
+    # ask about each item one by one
+    WHILE counter <= count
+        OUTPUT "Enter item name:"
+        INPUT item
+
+        OUTPUT "Did you buy it already? (yes/no)"
+        INPUT bought
+
+        # if it was not bought, add it to the list
+        IF bought == "no" THEN
+            ADD item TO toBuy
+        ENDIF
+
+        counter = counter + 1
+    ENDWHILE
+
+    # put the list in A-Z order
+    SORT toBuy from A to Z
+
+    # print the items still left to buy
+    OUTPUT "Items left to buy:"
+    FOR EACH item IN toBuy
+        OUTPUT item
+    ENDFOR
+END
+
+
+# 6. Read two numbers and show their sum, average, and product (from the flowchart).
+
+START
+    # get two numbers from the user
+    OUTPUT "Enter two numbers:"
+    INPUT X, Y
+
+    # do the math
+    S = X + Y
+    A = S / 2
+    P = X * Y
+
+    # show the answers
+    OUTPUT "Sum: ", S
+    OUTPUT "Average: ", A
+    OUTPUT "Product: ", P
+END
